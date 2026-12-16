@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinamentos em Planejamento — página de teste</title>
+<meta name="description" content="Página de teste/simulação de treinamentos em planejamento: cronograma, MS Project, Primavera P6, curva S e IA aplicada. Valores e depoimentos são exemplos.">
+<style>
+:root{
+  --bg:#050b16;--bg-2:#081426;--card:#0b1526;--card-2:#0e1a2e;
+  --border:#1e2e47;--border-strong:#24365a;
+  --text:#f5f8ff;--text-2:#a8b6cc;--muted:#6b7c96;
+  --cta-1:#ff9e16;--cta-2:#ffb020;--cta-text:#17120d;
+  --blue:#2e7cf6;--blue-2:#3b82f6;--blue-light:#6cb2ff;
+  --green:#25d366;--red:#ef4444;
+  --font:"Inter","Manrope","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --container:1200px;--radius-card:18px;--radius-pill:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(700px 420px at 0% 0%,rgba(255,158,22,.14),transparent 60%),
+    radial-gradient(760px 460px at 100% 0%,rgba(46,124,246,.18),transparent 60%),
+    linear-gradient(rgba(108,178,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(108,178,255,.05) 1px,transparent 1px);
+  background-size:auto,auto,56px 56px,56px 56px;
+}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+section{padding:clamp(56px,8vw,110px) 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cta-1);margin-bottom:14px}
+h1{font-size:clamp(32px,4.5vw,56px);line-height:1.08;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h1 .azul{color:var(--blue-light)}
+h2{font-size:clamp(28px,3.5vw,48px);line-height:1.15;font-weight:800;margin-bottom:16px}
+h2 .azul{color:var(--blue-light)}h2 .laranja{color:var(--cta-1)}
+.lead{color:var(--text-2);font-size:17px;max-width:720px}
+.lead strong{color:var(--text)}
+.center{text-align:center}.center .lead{margin:0 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:60px;padding:16px 34px;border-radius:var(--radius-pill);
+  background:linear-gradient(180deg,var(--cta-2),var(--cta-1));
+  color:var(--cta-text);font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  box-shadow:0 0 32px rgba(255,158,22,.45);border:0;cursor:pointer;font-size:15px;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 40px rgba(255,158,22,.55)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border-strong);box-shadow:none}
+.btn-outline:hover{border-color:var(--blue);box-shadow:0 0 24px rgba(46,124,246,.35)}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:var(--radius-pill);
+  border:1px solid rgba(255,158,22,.55);background:rgba(255,158,22,.10);
+  color:var(--cta-2);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.badge.azul{border-color:rgba(108,178,255,.55);background:rgba(46,124,246,.12);color:var(--blue-light)}
+.micro{color:var(--muted);font-size:13px;margin-top:14px}
+.teste-tag{
+  display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);
+  background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);
+  color:#fca5a5;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+/* Barra sticky */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(5,11,22,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar .container{display:flex;align-items:center;gap:20px;min-height:64px}
+.marca{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.marca span{color:var(--cta-1)}
+.contador{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--text-2);font-size:13px}
+.contador b{color:var(--cta-2);font-variant-numeric:tabular-nums;font-size:15px}
+.prof-mini{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2)}
+.prof-mini img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--blue)}
+/* Hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .badge{margin-bottom:18px}
+.hero p.sub{color:var(--text-2);font-size:17px;margin:20px 0 26px;max-width:560px}
+.hero p.sub strong{color:var(--text)}
+.beneficios{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px;max-width:560px}
+.beneficios li{
+  list-style:none;display:flex;gap:10px;align-items:center;padding:12px 16px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-pill);
+  font-size:14px;color:var(--text-2);
+}
+.beneficios li::before{content:"✓";color:var(--cta-1);font-weight:800}
+.hero-cta .btn{width:100%;max-width:560px}
+.video-chamada{font-weight:700;margin-bottom:12px;color:var(--text)}
+.video-chamada span{color:var(--blue-light)}
+.player{
+  position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border-strong);background:#000;
+  box-shadow:0 0 40px rgba(46,124,246,.35);
+}
+.player video{width:100%;height:100%;object-fit:cover}
+.player .selo-video{
+  position:absolute;top:12px;left:12px;z-index:2;padding:4px 12px;border-radius:var(--radius-pill);
+  background:rgba(5,11,22,.75);border:1px solid var(--border-strong);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-light);
+}
+.caixa-desconto{
+  margin-top:16px;padding:16px 20px;border-radius:var(--radius-card);
+  background:linear-gradient(90deg,rgba(255,158,22,.14),rgba(46,124,246,.14));
+  border:1px solid var(--border-strong);color:var(--text-2);font-size:14px;
+}
+.caixa-desconto strong{color:var(--text)}
+/* Ferramentas */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.tile{
+  background:#fff;color:#0b1526;border-radius:14px;min-height:76px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:800;font-size:15px;padding:12px;
+}
+/* Cursos */
+.cursos{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+.curso{
+  display:grid;grid-template-columns:28% 1fr;overflow:hidden;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+}
+.curso:hover{border-color:var(--border-strong);background:var(--card-2)}
+.capa{position:relative;min-height:190px;display:flex;align-items:flex-end;padding:18px}
+.capa svg{position:absolute;inset:0;width:100%;height:100%}
+.capa .cat{
+  position:relative;z-index:1;padding:5px 12px;border-radius:var(--radius-pill);
+  background:rgba(5,11,22,.72);border:1px solid rgba(245,248,255,.35);
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+.curso-info{padding:26px 28px}
+.curso-info h3{font-size:21px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.curso-info p{color:var(--text-2);font-size:15px;margin-bottom:14px}
+.topicos{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.preco-riscado{
+  display:inline-block;padding:4px 14px;border-radius:var(--radius-pill);
+  background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.45);color:#fca5a5;
+  font-size:13px;font-weight:700;
+}
+.preco-riscado s{opacity:.85}
+.banner-futuros{
+  margin-top:18px;padding:34px;border-radius:20px;text-align:center;
+  background:linear-gradient(90deg,rgba(46,124,246,.25),rgba(255,158,22,.22));
+  border:1px solid var(--border-strong);
+}
+.banner-futuros h3{font-size:24px;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.banner-futuros p{color:var(--text-2)}
+/* Grades genéricas */
+.grade-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.grade-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px}
+.mini-card .icone{font-size:26px;margin-bottom:12px}
+.mini-card h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
+.mini-card p{color:var(--text-2);font-size:14px}
+/* Instrutor */
+.instrutor-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.instrutor-foto{position:relative}
+.instrutor-foto img{
+  border-radius:24px;border:1px solid var(--border-strong);
+  box-shadow:0 0 60px rgba(46,124,246,.35);aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%;
+}
+.metricas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.metrica{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);padding:20px}
+.metrica b{display:block;font-size:26px;color:var(--cta-2)}
+.metrica span{color:var(--text-2);font-size:13.5px}
+/* Oferta */
+.oferta-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;margin-top:40px}
+.ancoragem{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ancoragem li{
+  display:flex;gap:12px;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:14px;padding:16px 20px;color:var(--text-2);
+}
+.ancoragem li::before{content:"✓";color:var(--cta-1);font-weight:800}
+.ancoragem .valor{margin-left:auto;color:#fca5a5;font-weight:700;white-space:nowrap}
+.card-preco{
+  position:relative;background:var(--card-2);border:2px solid var(--cta-1);
+  border-radius:22px;padding:38px 32px 32px;box-shadow:0 0 44px rgba(255,158,22,.35);text-align:center;
+}
+.card-preco .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--bg);white-space:nowrap}
+.card-preco .de{color:var(--muted);font-size:15px}
+.card-preco .por{font-size:52px;font-weight:800;line-height:1.1;margin:6px 0}
+.card-preco .por small{font-size:20px;color:var(--text-2)}
+.card-preco .urgencia{color:var(--cta-2);font-weight:700;font-size:14px;margin:14px 0 22px}
+.card-preco .btn{width:100%}
+.pagamentos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.pagamentos span{
+  padding:5px 14px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);
+  color:var(--text-2);font-size:12.5px;font-weight:600;
+}
+.faixa-garantia{
+  margin-top:44px;padding:26px 32px;border-radius:var(--radius-card);text-align:center;
+  background:var(--card);border:1px solid var(--border);color:var(--text-2);
+}
+.faixa-garantia strong{color:var(--text)}
+/* Depoimentos */
+.depo{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);padding:26px}
+.depo .cabeca{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.avatar{
+  width:52px;height:52px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cta-1));
+}
+.depo .nome{font-weight:700}
+.depo .idade{color:var(--muted);font-size:13px}
+.selo-resultado{
+  display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:var(--radius-pill);
+  background:rgba(37,211,102,.13);border:1px solid rgba(37,211,102,.45);color:#86efac;
+  font-size:12px;font-weight:700;
+}
+.estrelas{color:var(--cta-2);letter-spacing:3px;margin-bottom:10px}
+.depo p{color:var(--text-2);font-size:14.5px}
+/* Checklist */
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;margin-top:36px;list-style:none}
+.checklist li{display:flex;gap:12px;color:var(--text-2)}
+.checklist li::before{content:"✓";color:var(--green);font-weight:800}
+/* FAQ */
+.faq{max-width:860px;margin:40px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"▾";color:var(--cta-1);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details p{color:var(--text-2);margin-top:12px;font-size:15px}
+/* CTA final e contato */
+.banner-cta{
+  padding:56px 40px;border-radius:24px;text-align:center;
+  background:linear-gradient(100deg,rgba(46,124,246,.30),rgba(255,158,22,.26));
+  border:1px solid var(--border-strong);
+}
+.contato{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn-whats{background:var(--green);color:#06280f;box-shadow:0 0 28px rgba(37,211,102,.4)}
+footer{border-top:1px solid var(--border);padding:36px 0 90px;color:var(--muted);font-size:13px;text-align:center}
+.whats-flutuante{
+  position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;
+  background:var(--green);display:flex;align-items:center;justify-content:center;
+  font-size:26px;box-shadow:0 8px 28px rgba(37,211,102,.45);
+}
+.cookies{
+  position:fixed;left:20px;bottom:20px;z-index:60;max-width:340px;padding:16px 20px;
+  background:var(--card-2);border:1px solid var(--border-strong);border-radius:16px;
+  color:var(--text-2);font-size:13px;
+}
+.cookies button{margin-top:10px;padding:8px 18px;border-radius:var(--radius-pill);border:0;cursor:pointer;
+  background:linear-gradient(180deg,var(--cta-2),var(--cta-1));color:var(--cta-text);font-weight:800}
+@media (max-width:960px){
+  .hero-grid,.instrutor-grid,.oferta-grid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .grade-4{grid-template-columns:repeat(2,1fr)}
+  .grade-3{grid-template-columns:1fr}
+  .curso{grid-template-columns:1fr}
+  .capa{min-height:150px}
+  .checklist{grid-template-columns:1fr}
+  .contador{display:none}
+  .cookies{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <div class="marca">Planeja<span>+</span> <span class="teste-tag">Teste</span></div>
+    <div class="contador">Condição de lançamento (exemplo) termina em <b id="contador">--:--:--</b></div>
+    <div class="prof-mini"><img src="assets/instrutor.webp" alt="Instrutor Keyne (ilustração)"> com Keyne</div>
+  </div>
+</header>
+
+<!-- HERO + ÁREA DE VÍDEO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">Turma de planejamento · página de teste</span>
+      <h1>Domine o <span class="azul">planejamento</span> da sua obra, do cronograma à entrega</h1>
+      <p class="sub">Treinamentos práticos de <strong>cronograma, MS Project, Primavera P6 e controle de avanço</strong> para quem planeja obras, estaleiros e projetos industriais — sem achismo, com rede de tarefas, caminho crítico e curva S.</p>
+      <ul class="beneficios">
+        <li>Acesso vitalício (exemplo)</li>
+        <li>Certificado de conclusão</li>
+        <li>Templates prontos de cronograma</li>
+        <li>Suporte direto com o instrutor</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn" href="#oferta">Quero garantir minha vaga</a>
+        <p class="micro">Botão de teste — nenhum pagamento é processado nesta página.</p>
+      </div>
+    </div>
+    <div>
+      <p class="video-chamada">▶ Assista: <span>como funciona a formação</span> (vídeo de teste)</p>
+      <div class="player">
+        <span class="selo-video">Vídeo de teste</span>
+        <video src="assets/video-hero.mp4" poster="assets/poster-video.webp" autoplay muted loop playsinline aria-label="Vídeo simulado de apresentação dos treinamentos em planejamento"></video>
+      </div>
+      <div class="caixa-desconto"><strong>Condição de exemplo:</strong> desconto de lançamento + bônus de templates para os primeiros inscritos. Valores fictícios, só para testar o layout.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section>
+  <div class="container center">
+    <p class="eyebrow">Ferramentas do dia a dia</p>
+    <h2>Você aprende nas ferramentas <span class="azul">que o mercado usa</span></h2>
+    <div class="tiles">
+      <div class="tile">MS Project</div>
+      <div class="tile">Primavera P6</div>
+      <div class="tile">Excel</div>
+      <div class="tile">Power BI</div>
+      <div class="tile">MS Planner</div>
+      <div class="tile">IA aplicada</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section>
+  <div class="container">
+    <p class="eyebrow">Formações incluídas</p>
+    <h2>Trilha completa de <span class="laranja">planejamento</span></h2>
+    <p class="lead">Cinco formações que se complementam: da montagem do cronograma ao controle semanal do avanço. Preços abaixo são <strong>exemplos de teste</strong>.</p>
+    <div class="cursos">
+
+      <article class="curso">
+        <div class="capa" style="background:linear-gradient(135deg,#0e2a52,#081426)">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><rect x="30" y="35" width="190" height="14" rx="7" fill="#2e7cf6"/><rect x="60" y="65" width="120" height="14" rx="7" fill="#ff9e16"/><rect x="110" y="95" width="150" height="14" rx="7" fill="#2e7cf6"/><rect x="90" y="125" width="90" height="14" rx="7" fill="#6cb2ff"/></svg>
+          <span class="cat">Cronograma</span>
+        </div>
+        <div class="curso-info">
+          <h3>Cronograma e MS Project do zero</h3>
+          <p>Monte a rede de tarefas, ligue dependências e enxergue o plano inteiro num gráfico de Gantt claro e defensável.</p>
+          <p class="topicos">EAP | Dependências | Caminho crítico | Linha de base | Recursos</p>
+          <span class="preco-riscado">De <s>R$ 497</s> (exemplo)</span>
+        </div>
+      </article>
+
+      <article class="curso">
+        <div class="capa" style="background:linear-gradient(135deg,#3a2405,#081426)">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><rect x="40" y="40" width="150" height="14" rx="7" fill="#ff9e16"/><rect x="80" y="75" width="180" height="14" rx="7" fill="#ffb020"/><rect x="55" y="110" width="110" height="14" rx="7" fill="#2e7cf6"/><path d="M40 175 Q150 160 260 60" stroke="#6cb2ff" stroke-width="4" fill="none"/></svg>
+          <span class="cat">Primavera P6</span>
+        </div>
+        <div class="curso-info">
+          <h3>Primavera P6 para planejadores</h3>
+          <p>Estruture projetos grandes com EPS/WBS, calendários, códigos de atividade e relatórios para a gestão.</p>
+          <p class="topicos">EPS e WBS | Calendários | Layouts | Filtros | Relatórios</p>
+          <span class="preco-riscado">De <s>R$ 697</s> (exemplo)</span>
+        </div>
+      </article>
+
+      <article class="curso">
+        <div class="capa" style="background:linear-gradient(135deg,#0b2e1f,#081426)">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M30 170 Q120 165 170 100 T275 35" stroke="#25d366" stroke-width="5" fill="none"/><path d="M30 170 Q130 150 190 120 T275 80" stroke="#6cb2ff" stroke-width="4" fill="none" stroke-dasharray="8 7"/></svg>
+          <span class="cat">Controle</span>
+        </div>
+        <div class="curso-info">
+          <h3>Curva S e avanço físico</h3>
+          <p>Meça o avanço real, compare com o planejado e antecipe desvios antes que o prazo estoure.</p>
+          <p class="topicos">Avanço físico | Curva S | Desvios | Replanejamento | Indicadores</p>
+          <span class="preco-riscado">De <s>R$ 397</s> (exemplo)</span>
+        </div>
+      </article>
+
+      <article class="curso">
+        <div class="capa" style="background:linear-gradient(135deg,#2a1450,#081426)">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><rect x="45" y="45" width="210" height="110" rx="12" fill="none" stroke="#6cb2ff" stroke-width="3"/><rect x="65" y="70" width="80" height="12" rx="6" fill="#2e7cf6"/><rect x="65" y="98" width="130" height="12" rx="6" fill="#ff9e16"/><rect x="65" y="126" width="60" height="12" rx="6" fill="#6cb2ff"/></svg>
+          <span class="cat">Obras e estaleiros</span>
+        </div>
+        <div class="curso-info">
+          <h3>Planejamento e controle de obras</h3>
+          <p>Do planejamento de médio prazo ao look-ahead semanal: rotina de controle que funciona no canteiro e no estaleiro.</p>
+          <p class="topicos">Look-ahead | Restrições | PPC | Reunião semanal | Planos de ação</p>
+          <span class="preco-riscado">De <s>R$ 597</s> (exemplo)</span>
+        </div>
+      </article>
+
+      <article class="curso">
+        <div class="capa" style="background:linear-gradient(135deg,#123a4d,#081426)">
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><circle cx="150" cy="100" r="34" fill="none" stroke="#6cb2ff" stroke-width="4"/><circle cx="70" cy="55" r="14" fill="#ff9e16"/><circle cx="235" cy="60" r="14" fill="#2e7cf6"/><circle cx="225" cy="150" r="14" fill="#25d366"/><path d="M82 65 L122 88 M222 70 L176 90 M214 142 L180 118" stroke="#6cb2ff" stroke-width="3"/></svg>
+          <span class="cat">IA aplicada</span>
+        </div>
+        <div class="curso-info">
+          <h3>IA aplicada ao planejamento</h3>
+          <p>Use IA para estruturar EAPs, revisar cronogramas, gerar relatórios e acelerar análises — com conferência humana.</p>
+          <p class="topicos">Prompts | Revisão de rede | Relatórios | Automação | Boas práticas</p>
+          <span class="preco-riscado">De <s>R$ 397</s> (exemplo)</span>
+        </div>
+      </article>
+
+    </div>
+    <div class="banner-futuros">
+      <h3>Novos treinamentos a caminho</h3>
+      <p>Quem entra agora recebe as próximas formações da trilha sem pagar de novo. <span class="teste-tag">Exemplo</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAIS -->
+<section>
+  <div class="container center">
+    <p class="eyebrow">Materiais e bônus</p>
+    <h2>Templates para usar <span class="azul">na segunda-feira</span></h2>
+    <div class="grade-4">
+      <div class="mini-card"><div class="icone">📅</div><h3>Template de cronograma</h3><p>Arquivo de MS Project estruturado, pronto para adaptar ao seu projeto.</p></div>
+      <div class="mini-card"><div class="icone">🧩</div><h3>Modelo de EAP</h3><p>Estrutura analítica comentada para obras e construção naval.</p></div>
+      <div class="mini-card"><div class="icone">📈</div><h3>Planilha de curva S</h3><p>Avanço planejado × real com gráfico automático.</p></div>
+      <div class="mini-card"><div class="icone">✅</div><h3>Checklist de revisão</h3><p>Os pontos que um cronograma precisa passar antes de virar linha de base.</p></div>
+      <div class="mini-card"><div class="icone">🗂️</div><h3>Banco de atividades</h3><p>Dicionário de tarefas típicas com durações de referência.</p></div>
+      <div class="mini-card"><div class="icone">📊</div><h3>Dashboard de avanço</h3><p>Modelo de Power BI para apresentar o status do projeto.</p></div>
+      <div class="mini-card"><div class="icone">📝</div><h3>Modelo de relatório semanal</h3><p>Uma página: avanço, desvios, causas e ações.</p></div>
+      <div class="mini-card"><div class="icone">🎓</div><h3>Certificado</h3><p>Certificado de conclusão ao final de cada formação.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPORTE -->
+<section>
+  <div class="container center">
+    <p class="eyebrow">Suporte</p>
+    <h2>Você não estuda <span class="laranja">sozinho</span></h2>
+    <div class="grade-3">
+      <div class="mini-card"><div class="icone">💬</div><h3>Dúvidas respondidas</h3><p>Canal direto para tirar dúvidas das aulas e dos exercícios.</p></div>
+      <div class="mini-card"><div class="icone">👥</div><h3>Comunidade de planejadores</h3><p>Troca de experiências com quem planeja obras e estaleiros.</p></div>
+      <div class="mini-card"><div class="icone">🔁</div><h3>Atualizações incluídas</h3><p>Novas aulas e revisões entram sem custo extra (exemplo).</p></div>
+      <div class="mini-card"><div class="icone">📱</div><h3>Assista de onde estiver</h3><p>Celular, tablet ou computador, no seu ritmo.</p></div>
+      <div class="mini-card"><div class="icone">⬇️</div><h3>Materiais para baixar</h3><p>Templates e planilhas disponíveis em cada módulo.</p></div>
+      <div class="mini-card"><div class="icone">🛡️</div><h3>Garantia de teste</h3><p>Período de garantia descrito na oferta abaixo (exemplo).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUTOR -->
+<section>
+  <div class="container instrutor-grid">
+    <div class="instrutor-foto">
+      <img src="assets/instrutor.webp" alt="Ilustração do instrutor Keyne no estaleiro">
+    </div>
+    <div>
+      <p class="eyebrow">Seu instrutor</p>
+      <h2>Aprenda com quem planeja <span class="azul">de verdade</span></h2>
+      <p class="lead"><strong>Keyne</strong> trabalha com planejamento de projetos navais e obras, montando cronogramas, controlando avanço e apresentando status para a gestão. Nesta página de teste, as métricas abaixo são <strong>exemplos</strong> para validar o layout.</p>
+      <div class="metricas">
+        <div class="metrica"><b>10+ anos</b><span>de experiência (exemplo)</span></div>
+        <div class="metrica"><b>5 formações</b><span>na trilha de planejamento</span></div>
+        <div class="metrica"><b>100% prático</b><span>exercícios com arquivos reais de treino</span></div>
+        <div class="metrica"><b>Suporte direto</b><span>dúvidas respondidas pelo instrutor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="container">
+    <div class="center">
+      <p class="eyebrow">Oferta</p>
+      <h2>Tudo isso por um <span class="laranja">único investimento</span></h2>
+      <p class="lead">Valores fictícios, apenas para testar a página. <span class="teste-tag">Exemplo</span></p>
+    </div>
+    <div class="oferta-grid">
+      <ul class="ancoragem">
+        <li>Cronograma e MS Project do zero <span class="valor">R$ 497</span></li>
+        <li>Primavera P6 para planejadores <span class="valor">R$ 697</span></li>
+        <li>Curva S e avanço físico <span class="valor">R$ 397</span></li>
+        <li>Planejamento e controle de obras <span class="valor">R$ 597</span></li>
+        <li>IA aplicada ao planejamento <span class="valor">R$ 397</span></li>
+        <li>Templates, planilhas e bônus <span class="valor">R$ 297</span></li>
+      </ul>
+      <div class="card-preco">
+        <span class="badge">Acesso completo · exemplo</span>
+        <p class="de">De <s>R$ 2.882</s> por apenas</p>
+        <p class="por"><small>12x de</small> R$ 49<small>,90</small></p>
+        <p class="de">ou R$ 497 à vista (valores de teste)</p>
+        <p class="urgencia">⏳ Condição de lançamento por tempo limitado (simulação)</p>
+        <a class="btn" href="#">Quero me inscrever agora</a>
+        <p class="micro">Botão de teste — não leva a nenhum checkout.</p>
+        <div class="pagamentos">
+          <span>Pix</span><span>Cartão de crédito</span><span>Boleto</span><span>2 cartões</span>
+        </div>
+      </div>
+    </div>
+    <div class="faixa-garantia">🛡️ <strong>Garantia incondicional de 7 dias (exemplo):</strong> se não for para você, devolvemos 100% do investimento. Texto de teste para validar o layout.</div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="container center">
+    <p class="eyebrow">Depoimentos</p>
+    <h2>Quem já passou <span class="azul">pela trilha</span></h2>
+    <p class="lead">Depoimentos fictícios, criados só para testar esta seção. <span class="teste-tag">Exemplo</span></p>
+    <div class="grade-3" style="text-align:left">
+      <article class="depo"><div class="cabeca"><div class="avatar">MA</div><div><div class="nome">Marina A.</div><div class="idade">34 anos · exemplo</div></div></div><span class="selo-resultado">Cronograma aprovado de primeira</span><div class="estrelas">★★★★★</div><p>"Passei a montar a rede de tarefas com dependências certas e o caminho crítico ficou óbvio para a gestão." (texto fictício)</p></article>
+      <article class="depo"><div class="cabeca"><div class="avatar">RS</div><div><div class="nome">Rafael S.</div><div class="idade">41 anos · exemplo</div></div></div><span class="selo-resultado">Curva S toda semana</span><div class="estrelas">★★★★★</div><p>"A planilha de curva S virou o centro da nossa reunião semanal. Desvio aparece antes de virar problema." (texto fictício)</p></article>
+      <article class="depo"><div class="cabeca"><div class="avatar">JC</div><div><div class="nome">Juliana C.</div><div class="idade">29 anos · exemplo</div></div></div><span class="selo-resultado">Do Excel ao P6</span><div class="estrelas">★★★★★</div><p>"Eu só usava planilha. Hoje estruturo o projeto no Primavera e apresento layouts que a diretoria entende." (texto fictício)</p></article>
+      <article class="depo"><div class="cabeca"><div class="avatar">PM</div><div><div class="nome">Paulo M.</div><div class="idade">47 anos · exemplo</div></div></div><span class="selo-resultado">Look-ahead funcionando</span><div class="estrelas">★★★★★</div><p>"O look-ahead com análise de restrições destravou frentes que viviam paradas esperando material." (texto fictício)</p></article>
+      <article class="depo"><div class="cabeca"><div class="avatar">LT</div><div><div class="nome">Larissa T.</div><div class="idade">36 anos · exemplo</div></div></div><span class="selo-resultado">Relatório em 30 minutos</span><div class="estrelas">★★★★★</div><p>"Com o modelo de relatório e a IA para revisar, fecho o status semanal em meia hora." (texto fictício)</p></article>
+      <article class="depo"><div class="cabeca"><div class="avatar">DO</div><div><div class="nome">Diego O.</div><div class="idade">38 anos · exemplo</div></div></div><span class="selo-resultado">Linha de base defendida</span><div class="estrelas">★★★★★</div><p>"Aprendi a revisar o cronograma antes de congelar a linha de base. Nunca mais fui pego de surpresa." (texto fictício)</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section>
+  <div class="container">
+    <p class="eyebrow">Para quem é</p>
+    <h2>Esta trilha é para você <span class="laranja">se…</span></h2>
+    <ul class="checklist">
+      <li>Você monta cronogramas e quer sair do "desenho bonito" para a rede de tarefas de verdade</li>
+      <li>Você controla avanço de obra ou estaleiro e precisa de curva S confiável</li>
+      <li>Você quer migrar do Excel para MS Project ou Primavera P6</li>
+      <li>Você apresenta status para a gestão e precisa de relatórios claros</li>
+      <li>Você quer usar IA no planejamento sem perder o controle técnico</li>
+      <li>Você busca uma rotina semanal de controle que funcione na prática</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container center">
+    <p class="eyebrow">Perguntas frequentes</p>
+    <h2>Tire suas <span class="azul">dúvidas</span></h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>Esta página é real? Posso me inscrever?</summary><p>Não. É uma página de teste/simulação de layout. Nenhum botão processa pagamento ou inscrição, e todos os valores e depoimentos são exemplos.</p></details>
+      <details><summary>Preciso saber MS Project para começar?</summary><p>Não. A primeira formação parte do zero: EAP, tarefas, dependências e caminho crítico, passo a passo.</p></details>
+      <details><summary>As formações servem para construção naval?</summary><p>Sim. Os exemplos usam contextos de obras e estaleiros, e os templates incluem estruturas típicas de projetos navais.</p></details>
+      <details><summary>Por quanto tempo tenho acesso?</summary><p>Nesta simulação, o acesso é descrito como vitalício. Na versão real, defina aqui o período oficial.</p></details>
+      <details><summary>Recebo certificado?</summary><p>Sim, ao concluir cada formação (texto de exemplo para a versão final).</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>Pix, cartão de crédito e boleto aparecem como exemplos visuais. Nenhum checkout está conectado nesta página de teste.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>A faixa de garantia acima é um texto de exemplo. Na publicação real, descreva aqui a política oficial de reembolso.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL + CONTATO -->
+<section>
+  <div class="container">
+    <div class="banner-cta">
+      <h2>Pronto para planejar <span class="laranja">sem achismo?</span></h2>
+      <p class="lead" style="margin:0 auto 28px">Entre para a trilha de planejamento e monte cronogramas que a gestão respeita. (Chamada de teste)</p>
+      <a class="btn" href="#oferta">Quero garantir minha vaga</a>
+    </div>
+    <div class="contato">
+      <a class="btn btn-whats" href="#">💬 Falar no WhatsApp (teste)</a>
+      <a class="btn btn-outline" href="#">Verificar certificado (teste)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Página de teste/simulação criada para validar layout e design system. Marca, valores, depoimentos e condições são fictícios.</p>
+    <p style="margin-top:8px">© 2026 Planeja+ (nome fictício) · Termos · Privacidade · Contato</p>
+  </div>
+</footer>
+
+<a class="whats-flutuante" href="#" aria-label="WhatsApp (botão de teste)">💬</a>
+<div class="cookies" id="cookies">
+  Usamos cookies para melhorar sua experiência (aviso de teste).
+  <br><button type="button" onclick="document.getElementById('cookies').remove()">Entendi</button>
+</div>
+
+<script>
+// Contador regressivo de exemplo: zera à meia-noite local.
+(function(){
+  var el=document.getElementById('contador');
+  function tick(){
+    var agora=new Date(), fim=new Date(agora);
+    fim.setHours(23,59,59,999);
+    var s=Math.max(0,Math.floor((fim-agora)/1000));
+    var h=String(Math.floor(s/3600)).padStart(2,'0'),
+        m=String(Math.floor(s%3600/60)).padStart(2,'0'),
+        ss=String(s%60).padStart(2,'0');
+    el.textContent=h+':'+m+':'+ss;
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
