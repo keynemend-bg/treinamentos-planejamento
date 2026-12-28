@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz — Cronograma e MS Project</title>
+<style>
+:root{--bg:#FCF7E3;--grid:#F0EBD8;--surface:#FFFDF5;--ink:#17120D;--muted:#575349;--brand:#DA7756;--dark:#C25A35;--peach:#FBECE1;--ok:#1E7A46;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Archivo,Arial,sans-serif;color:var(--ink);background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),var(--bg);background-size:48px 48px;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}.eyebrow{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dark)}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:10px 0}.accent{color:var(--dark);font-family:Georgia,serif;font-style:italic;font-weight:400}
+.sub{color:var(--muted);font-size:18px}.card{background:var(--surface);border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:28px;margin-top:28px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.bar{height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin:14px 0 22px}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+h2{font-size:24px;line-height:1.3;margin:0 0 18px}.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:10px 0;font:inherit;cursor:pointer}
+.opt:hover{background:var(--peach)}.opt.correct{background:#DDF2E4;border-color:var(--ok)}.opt.wrong{background:#FBE3E0;border-color:var(--bad)}.opt:disabled{cursor:default;opacity:1}
+.why{display:none;background:var(--peach);border:2px solid var(--ink);border-radius:16px;padding:16px;margin-top:16px}.why.show{display:block}
+.btn{display:none;margin-top:20px;background:linear-gradient(180deg,#E08160,#DA7756 55%,#C25A35);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:16px 32px;border:2px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font:inherit}
+.btn.show{display:inline-block}.score{font-size:64px;font-weight:800;color:var(--dark);line-height:1}
+small{color:var(--muted)}
+</style></head><body><main>
+<div class="eyebrow">Material de teste · Aula de cronograma e MS Project</div>
+<h1>O cronograma avisa <span class="accent">antes</span> de atrasar?</h1>
+<p class="sub">10 perguntas rápidas, com explicação a cada resposta. Feito para aquecer a aula, revisar no celular ou mandar para a turma antes do encontro.</p>
+<div class="card" id="card"></div>
+<p><small>Exemplo preparado pelo Mimo no modelo Creme + Terracota. Nada é enviado nem salvo: as respostas ficam só nesta página.</small></p>
+</main>
+<script>
+const Q=[
+["Uma tarefa do caminho crítico atrasa 5 dias, sem nenhuma ação de recuperação. O que acontece com a entrega?",["Nada, se houver folga em outras tarefas","A entrega atrasa 5 dias","A entrega atrasa só se o custo subir"],1,"No caminho crítico a folga total é zero: cada dia de atraso empurra a data final, salvo recuperação em outra tarefa crítica."],
+["Folga total de uma tarefa é…",["Quanto ela pode atrasar sem atrasar a entrega do projeto","O tempo livre da equipe","A diferença entre custo planejado e real"],0,"É a margem até a tarefa virar crítica. É ela que diz onde um atraso ainda é absorvível."],
+["Predecessora do tipo Término-Início (TI) significa que…",["As duas tarefas começam juntas","A sucessora só começa depois que a predecessora termina","A sucessora termina junto com a predecessora"],1,"TI é a relação mais comum: terminar uma para começar a outra, como montar o casco antes de lançar ao mar."],
+["Para que serve salvar a linha de base (baseline) no MS Project?",["Deixar o gráfico mais bonito","Comparar o realizado com o plano original aprovado","Apagar as tarefas atrasadas"],1,"Sem linha de base não há desvio mensurável: você só tem a data de hoje, sem saber quanto escorregou."],
+["Na Curva S, a curva do realizado ficou abaixo da planejada. Isso sugere…",["Projeto adiantado","Execução mais lenta que o planejado até aqui","Custo menor garantido"],1,"Menos avanço acumulado que o plano na mesma data. Custo é outra leitura — pode estar até mais caro."],
+["SPI = 0,85 e CPI = 1,10. A leitura correta é…",["Atrasado e gastando menos que o valor entregue","Adiantado e estourando custo","Tudo sob controle"],0,"SPI abaixo de 1 é atraso em valor agregado; CPI acima de 1 é eficiência de custo. Um não cancela o outro."],
+["Um marco (milestone) no cronograma tem…",["Duração de 1 dia","Duração zero: marca um evento ou entrega","Sempre custo alto"],1,"Marco é ponto de controle — aprovação, entrega, lançamento — não é trabalho com duração."],
+["Nivelar recursos no MS Project serve para…",["Resolver sobrealocação de pessoas/equipamentos, aceitando mexer nas datas","Colorir tarefas críticas","Reduzir o escopo automaticamente"],0,"Nivelamento troca data por viabilidade: ninguém trabalha 200% numa semana. Por isso pode empurrar a entrega."],
+["A EAP (WBS) organiza o projeto por…",["Datas","Entregas e pacotes de trabalho","Responsáveis apenas"],1,"EAP quebra o escopo em entregas; o cronograma depois coloca essas entregas no tempo."],
+["Na revisão semanal, a pergunta que mais protege a entrega é…",["Quem errou na semana passada?","O caminho crítico mudou? O que entra nele nas próximas semanas?","Dá para apagar tarefas atrasadas do gráfico?"],1,"Atraso não nasce na entrega: nasce quando uma tarefa quase crítica perde a folga e ninguém percebe."]];
+let i=0,score=0;const card=document.getElementById('card');
+function render(){
+ if(i>=Q.length){card.innerHTML=`<div class="eyebrow">Resultado</div><p class="score">${score}/10</p><h2>${score>=8?'Cronograma sob controle.':score>=5?'Quase lá — a folga está acabando.':'O atraso já entrou no caminho crítico.'}</h2><p>${score>=8?'Você lê caminho crítico, folga e desvio como quem revisa toda semana.':score>=5?'Revise as explicações das que escaparam e tente de novo: é exatamente esse olhar que a aula treina.':'Sem problema: é para isso que a aula existe. Refaça com calma, lendo cada explicação.'}</p><button class="btn show" onclick="i=0;score=0;render()">Refazer o quiz</button>`;return;}
+ const [q,opts,ans,why]=Q[i];
+ card.innerHTML=`<div class="meta"><span>Pergunta ${i+1} de 10</span><span>Acertos: ${score}</span></div><div class="bar"><i style="width:${i*10}%"></i></div><h2>${q}</h2>`+
+ opts.map((o,j)=>`<button class="opt" onclick="pick(${j})">${String.fromCharCode(65+j)}) ${o}</button>`).join('')+
+ `<div class="why" id="why"></div><button class="btn" id="next" onclick="i++;render()">${i===9?'Ver resultado':'Próxima pergunta'}</button>`;
+}
+function pick(j){const ans=Q[i][2];document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===ans)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});
+ if(j===ans)score++;const w=document.getElementById('why');w.innerHTML=`<strong>${j===ans?'Isso aí.':'Não foi dessa vez.'}</strong> ${Q[i][3]}`;w.classList.add('show');document.getElementById('next').classList.add('show');}
+render();
+</script></body></html>
